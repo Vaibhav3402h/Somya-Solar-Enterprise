@@ -1,179 +1,411 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Somya Solar | Best Rooftop Solar & PM Surya Ghar Installation in Lucknow & UP</title>
-  <meta name="description" content="Get instant rooftop solar quotation & free site survey from Somya Solar. Save up to 90% on electricity bills with PM Surya Ghar Muft Bijli Yojana subsidy." />
-  <script src="https://tailwindcss.com"></script>
-  <script src="https://jsdelivr.net"></script>
-  <link rel="stylesheet" href="https://cloudflare.com" />
-  <style>
-    html { scroll-behavior: smooth; }
-    .hidden-section { display: none !important; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Somya Solar | Rooftop Solar & PM Surya Ghar Subsidy in Lucknow, UP</title>
+<meta name="description" content="Somya Solar installs rooftop solar in Lucknow and across Uttar Pradesh. Get an instant itemised quotation, PM Surya Ghar subsidy help and a free site survey.">
+<meta name="theme-color" content="#0B192C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E☀️%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>tailwind.config={theme:{extend:{colors:{ink:'#0B192C',navy:'#13294B',sun:'#F59E0B',mint:'#10B981',snow:'#F8FAFC'},fontFamily:{display:['"Plus Jakarta Sans"','system-ui','sans-serif'],sans:['Inter','system-ui','sans-serif']}}}}</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="https://unpkg.com/lucide@0.453.0/dist/umd/lucide.min.js"></script>
+<style type="text/tailwindcss">
+  .inp{@apply w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm outline-none transition focus:border-sun focus:ring-2 focus:ring-sun/30}
+  .btn{@apply inline-flex items-center justify-center gap-2 rounded-full bg-sun px-6 py-3 text-sm font-bold text-ink shadow-lg shadow-sun/30 transition hover:-translate-y-0.5 hover:bg-amber-400}
+  .btn2{@apply inline-flex items-center justify-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm font-bold text-white transition hover:bg-navy}
+  .card{@apply rounded-2xl border border-slate-200 bg-white p-5 shadow-sm}
+  .lbl{@apply mb-1 block text-xs font-bold text-slate-600}
+  .th{@apply whitespace-nowrap px-3 py-2 text-left text-xs font-bold uppercase tracking-wide text-slate-500}
+  .td{@apply px-3 py-2.5 align-middle}
+</style>
+<style>
+  html{scroll-behavior:smooth;scroll-padding-top:5rem}
+  :focus-visible{outline:3px solid #F59E0B;outline-offset:2px}
+  .glow{background:radial-gradient(circle at 80% 10%,rgba(245,158,11,.35),transparent 45%),radial-gradient(circle at 10% 90%,rgba(16,185,129,.18),transparent 40%),linear-gradient(150deg,#0B192C,#13294B)}
+  @media print{body *{visibility:hidden}#invoice,#invoice *{visibility:visible}#invoice{position:absolute;left:0;top:0;width:100%}}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans">
+<body class="bg-snow font-sans text-slate-700 antialiased">
+<div id="toast" class="hidden"></div>
+<div id="modalRoot"></div>
 
-<script>
-  // ==========================================
-  // APNI SUPABASE KEYS YAHAN PASTE KAREIN
-  // ==========================================
-  const SUPABASE_URL = "https://YOUR_PROJECT_ID.supabase.co";
-  const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
-  // ==========================================
-
-  const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-  let globalPricing = {
-    rate_per_kw: 55000,
-    inverter_rate_per_kw: 12000,
-    structure_installation_per_kw: 8000,
-    subsidy_1kw: 30000,
-    subsidy_2kw: 60000,
-    subsidy_3kw_plus: 78000
-  };
-  let currentUser = null;
-  let currentProfile = null;
-</script>
-
-<!-- NAVBAR -->
-<nav class="sticky top-0 z-50 bg-blue-950 text-white shadow-lg">
-  <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
-    <a href="#" onclick="showView('public')" class="flex items-center gap-2 text-2xl font-bold tracking-tight">
-      <i class="fa-solid fa-solar-panel text-amber-400"></i>
-      <span>Somya <span class="text-amber-400">Solar</span></span>
-    </a>
-    <div class="hidden md:flex items-center gap-6 text-sm font-medium">
-      <a href="#subsidy" onclick="showView('public')" class="hover:text-amber-400">PM Surya Ghar</a>
-      <a href="#services" onclick="showView('public')" class="hover:text-amber-400">Services</a>
-      <button onclick="openQuoteModal()" class="hover:text-amber-400">Instant Quotation</button>
-      <button onclick="openSurveyModal()" class="hover:text-amber-400">Free Site Survey</button>
-    </div>
-    <div class="flex items-center gap-3">
-      <button id="navLoginBtn" onclick="showView('login')" class="bg-amber-400 hover:bg-amber-500 text-blue-950 font-bold px-4 py-2 rounded-lg text-sm transition">
-        <i class="fa-solid fa-user-lock mr-1"></i> Portal Login
-      </button>
-      <button id="navLogoutBtn" onclick="logoutUser()" class="hidden-section bg-red-600 hover:bg-red-700 text-white font-semibold px-4 py-2 rounded-lg text-sm">
-        Logout
-      </button>
+<!-- ================= PUBLIC SITE ================= -->
+<div id="pub">
+<header class="sticky top-0 z-40 border-b border-white/40 bg-white/70 backdrop-blur-xl">
+  <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
+    <a href="#top" class="flex items-center gap-2 font-display text-xl font-extrabold text-ink">
+      <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0B192C"/><circle cx="16" cy="16" r="6" fill="#F59E0B"/><g stroke="#F59E0B" stroke-width="2" stroke-linecap="round"><path d="M16 4v3M16 25v3M4 16h3M25 16h3M7.5 7.5l2 2M22.5 22.5l2 2M24.5 7.5l-2 2M9.5 22.5l-2 2"/></g></svg>Somya Solar</a>
+    <nav class="hidden items-center gap-7 text-sm font-semibold md:flex"><a class="hover:text-sun" href="#subsidy">Subsidy</a><a class="hover:text-sun" href="#process">Process</a><a class="hover:text-sun" href="#calculator">Calculator</a><a class="hover:text-sun" href="#projects">Projects</a></nav>
+    <div class="flex items-center gap-2">
+      <button onclick="openSurvey()" class="btn hidden px-4 py-2.5 sm:inline-flex">Free Site Survey</button>
+      <button onclick="openAuth('in')" class="btn2">Portal Login</button>
     </div>
   </div>
-</nav>
+</header>
 
-<!-- ==================== 1. PUBLIC WEBSITE VIEW ==================== -->
-<div id="view-public">
-  <!-- HERO -->
-  <section class="bg-gradient-to-br from-blue-950 via-blue-900 to-slate-900 text-white py-16 md:py-24 px-4">
-    <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-10 items-center">
-      <div>
-        <span class="inline-block bg-amber-400/20 text-amber-300 border border-amber-400/40 px-3 py-1 rounded-full text-xs font-semibold mb-4">
-          PM Surya Ghar: Muft Bijli Yojana Authorized Partner
-        </span>
-        <h1 class="text-4xl md:text-5xl font-extrabold leading-tight mb-5">
-          Bijli Bill Kam Karein <span class="text-amber-400">90% Tak</span> — Apni Chhat Par Solar Lagwayein
-        </h1>
-        <p class="text-blue-100 text-lg mb-8">
-          Somya Solar deta hai Tier-1 DCR Solar Panels, 25 saal ki warranty, aur ₹78,000 tak ki direct bank subsidy ke saath complete net-metering setup.
-        </p>
-        <div class="flex flex-wrap gap-4">
-          <button onclick="openQuoteModal()" class="bg-amber-400 hover:bg-amber-500 text-blue-950 font-extrabold px-6 py-4 rounded-xl text-base shadow-lg transition flex items-center gap-2">
-            <i class="fa-solid fa-file-invoice-dollar"></i> Get Instant Quotation
-          </button>
-          <button onclick="openSurveyModal()" class="bg-white/10 hover:bg-white/20 border border-white/30 text-white font-bold px-6 py-4 rounded-xl text-base transition flex items-center gap-2">
-            <i class="fa-solid fa-calendar-check text-amber-400"></i> Book Free Site Survey
-          </button>
-        </div>
-      </div>
-
-      <!-- Quick Highlights Card -->
-      <div class="bg-white text-slate-800 rounded-2xl p-6 md:p-8 shadow-2xl">
-        <h3 class="text-xl font-bold text-blue-950 mb-4 border-b pb-3">PM Surya Ghar Subsidy Chart</h3>
-        <div class="space-y-3 text-sm">
-          <div class="flex justify-between p-3 bg-blue-50 rounded-lg">
-            <span class="font-semibold">1 kW Rooftop Solar</span>
-            <span class="font-bold text-green-700" id="hero-sub-1">₹30,000 Subsidy</span>
-          </div>
-          <div class="flex justify-between p-3 bg-blue-50 rounded-lg">
-            <span class="font-semibold">2 kW Rooftop Solar</span>
-            <span class="font-bold text-green-700" id="hero-sub-2">₹60,000 Subsidy</span>
-          </div>
-          <div class="flex justify-between p-3 bg-amber-50 border border-amber-200 rounded-lg">
-            <span class="font-semibold">3 kW to 10 kW Solar</span>
-            <span class="font-bold text-green-700" id="hero-sub-3">₹78,000 Subsidy</span>
-          </div>
-        </div>
-        <button onclick="openQuoteModal()" class="w-full mt-6 bg-blue-950 hover:bg-blue-900 text-white font-bold py-3 rounded-xl transition">
-          Apne Ghar Ka Exact Rate Dekhein →
-        </button>
+<section id="top" class="glow text-white">
+  <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 md:grid-cols-2 md:py-24">
+    <div>
+      <p class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-sm backdrop-blur">⚡ PM Surya Ghar: Muft Bijli Yojana</p>
+      <h1 class="mt-5 font-display text-4xl font-extrabold leading-[1.05] sm:text-5xl lg:text-6xl">Turn your roof into a <span class="text-sun">power plant</span> and cut bills by up to 90%.</h1>
+      <p class="mt-5 max-w-lg text-lg text-slate-300">Lucknow's trusted rooftop solar team. See your exact price and government subsidy in under a minute.</p>
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+        <button onclick="openQuote()" class="btn px-7 py-3.5">Get Instant Quotation</button>
+        <button onclick="openSurvey()" class="inline-flex items-center justify-center rounded-full border-2 border-white/50 px-7 py-3.5 text-sm font-bold transition hover:bg-white hover:text-ink">Book Free Site Survey</button>
       </div>
     </div>
-  </section>
-
-  <!-- SERVICES -->
-  <section id="services" class="max-w-7xl mx-auto py-16 px-4">
-    <h2 class="text-3xl font-extrabold text-center text-blue-950 mb-10">Hamari Solar Services</h2>
-    <div class="grid md:grid-cols-3 gap-6">
-      <div class="bg-white p-6 rounded-xl shadow border border-slate-100">
-        <i class="fa-solid fa-house-chimney text-3xl text-amber-500 mb-3"></i>
-        <h3 class="text-xl font-bold mb-2">Residential On-Grid Solar</h3>
-        <p class="text-slate-600 text-sm">Ghar ke liye subsidy wala solar system. Net metering ke zariye extra bijli grid ko bechein.</p>
+    <div class="relative mx-auto w-full max-w-md" aria-hidden="true">
+      <div class="rounded-3xl border border-white/20 bg-white/10 p-6 shadow-2xl backdrop-blur-xl">
+        <svg viewBox="0 0 400 270" class="w-full"><circle cx="320" cy="60" r="36" fill="#F59E0B"/><g stroke="#F59E0B" stroke-width="5" stroke-linecap="round" opacity=".7"><path d="M320 8v-6M320 118v6M268 60h-6M378 60h6M283 23l-4-4M357 97l4 4M357 23l4-4M283 97l-4 4"/></g><path d="M40 250 200 100 360 250Z" fill="#1E3A64"/><rect x="70" y="170" width="260" height="80" fill="#13294B"/><g transform="translate(120 128) skewX(-20)"><rect width="150" height="64" rx="4" fill="#0B192C" stroke="#F59E0B" stroke-width="3"/><path d="M50 0v64M100 0v64M0 32h150" stroke="#2D5A9B" stroke-width="2"/></g><rect x="175" y="195" width="50" height="55" rx="4" fill="#F59E0B"/><rect x="95" y="195" width="45" height="35" rx="3" fill="#10B981" opacity=".8"/><rect x="260" y="195" width="45" height="35" rx="3" fill="#10B981" opacity=".8"/></svg>
       </div>
-      <div class="bg-white p-6 rounded-xl shadow border border-slate-100">
-        <i class="fa-solid fa-industry text-3xl text-blue-600 mb-3"></i>
-        <h3 class="text-xl font-bold mb-2">Commercial & Industrial</h3>
-        <p class="text-slate-600 text-sm">Factories, schools, aur hospitals ke liye heavy-duty solar plants (3-4 saal mein ROI).</p>
-      </div>
-      <div class="bg-white p-6 rounded-xl shadow border border-slate-100">
-        <i class="fa-solid fa-battery-full text-3xl text-green-600 mb-3"></i>
-        <h3 class="text-xl font-bold mb-2">Hybrid & Off-Grid Systems</h3>
-        <p class="text-slate-600 text-sm">Power cut wale areas ke liye lithium battery backup ke saath 24x7 non-stop bijli.</p>
-      </div>
+      <div class="absolute -left-3 -top-4 rotate-[-4deg] rounded-2xl bg-mint px-4 py-2 font-display font-extrabold text-white shadow-xl">Save up to 90%</div>
+      <div class="absolute -bottom-5 right-2 rounded-2xl bg-white px-4 py-3 text-ink shadow-xl"><p class="text-xs font-semibold text-slate-500">Govt subsidy up to</p><p class="font-display text-2xl font-extrabold text-sun" id="heroSub">₹78,000</p></div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- SUBSIDY STEPS -->
-  <section id="subsidy" class="bg-blue-950 text-white py-14 px-4">
-    <div class="max-w-7xl mx-auto text-center">
-      <h2 class="text-3xl font-extrabold mb-8">Somya Solar Ka 4-Step Installation Process</h2>
-      <div class="grid md:grid-cols-4 gap-6 text-left">
-        <div class="bg-blue-900/60 p-5 rounded-xl border border-blue-800">
-          <span class="text-amber-400 font-bold text-lg">01. Free Site Survey</span>
-          <p class="text-sm text-blue-100 mt-2">Hamare engineer aapki chhat ki shading aur load check karte hain.</p>
-        </div>
-        <div class="bg-blue-900/60 p-5 rounded-xl border border-blue-800">
-          <span class="text-amber-400 font-bold text-lg">02. Portal & Feasibility</span>
-          <p class="text-sm text-blue-100 mt-2">National Portal registration aur DISCOM approval hum handle karte hain.</p>
-        </div>
-        <div class="bg-blue-900/60 p-5 rounded-xl border border-blue-800">
-          <span class="text-amber-400 font-bold text-lg">03. Fast Installation</span>
-          <p class="text-sm text-blue-100 mt-2">3-5 din mein galvanized structure aur Tier-1 panels lagaye jate hain.</p>
-        </div>
-        <div class="bg-blue-900/60 p-5 rounded-xl border border-blue-800">
-          <span class="text-amber-400 font-bold text-lg">04. Net Meter & Subsidy</span>
-          <p class="text-sm text-blue-100 mt-2">Net meter lagte hi subsidy seedhe aapke bank account mein aati hai.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+<section id="subsidy" class="mx-auto max-w-6xl px-4 py-16 md:py-20">
+  <h2 class="font-display text-3xl font-extrabold text-ink md:text-4xl">PM Surya Ghar subsidy, handled for you</h2>
+  <p class="mt-3 max-w-2xl">The government pays part of your solar cost directly to your bank account. We do the portal registration, DISCOM feasibility and net-metering paperwork.</p>
+  <div id="subs" class="mt-8 grid gap-5 sm:grid-cols-3"></div>
+</section>
 
-  <footer class="bg-slate-900 text-slate-400 py-8 text-center text-sm">
-    <p>© 2026 Somya Solar Energy Solutions. All Rights Reserved.</p>
-  </footer>
+<section id="calculator" class="bg-white py-16 md:py-20">
+  <div class="mx-auto max-w-6xl px-4">
+    <h2 class="font-display text-3xl font-extrabold text-ink md:text-4xl">Pick a system size, see your savings</h2>
+    <p class="mt-3 max-w-2xl">Prices and subsidy update live from our current rate card. Tap a card to get your itemised quotation.</p>
+    <div id="cards" class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4"></div>
+  </div>
+</section>
+
+<section id="process" class="mx-auto max-w-6xl px-4 py-16 md:py-20">
+  <h2 class="font-display text-3xl font-extrabold text-ink md:text-4xl">From roof to savings in four steps</h2>
+  <ol class="mt-8 grid gap-5 md:grid-cols-4">
+    <li class="card"><span class="grid h-10 w-10 place-items-center rounded-full bg-sun font-bold text-ink">1</span><h3 class="mt-3 font-display font-bold text-ink">Free site survey</h3><p class="mt-1 text-sm">Our engineer checks your roof and meter.</p></li>
+    <li class="card"><span class="grid h-10 w-10 place-items-center rounded-full bg-sun font-bold text-ink">2</span><h3 class="mt-3 font-display font-bold text-ink">Application</h3><p class="mt-1 text-sm">We file on the National Portal and get DISCOM approval.</p></li>
+    <li class="card"><span class="grid h-10 w-10 place-items-center rounded-full bg-sun font-bold text-ink">3</span><h3 class="mt-3 font-display font-bold text-ink">Installation</h3><p class="mt-1 text-sm">Tier-1 panels fitted in a few days, 25-year warranty.</p></li>
+    <li class="card"><span class="grid h-10 w-10 place-items-center rounded-full bg-sun font-bold text-ink">4</span><h3 class="mt-3 font-display font-bold text-ink">Net meter and subsidy</h3><p class="mt-1 text-sm">Meter installed, subsidy credited to your account.</p></li>
+  </ol>
+</section>
+
+<section id="projects" class="bg-white py-16 md:py-20">
+  <div class="mx-auto max-w-6xl px-4">
+    <h2 class="font-display text-3xl font-extrabold text-ink md:text-4xl">Recent installations</h2>
+    <div class="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-3" id="gallery"></div>
+  </div>
+</section>
+
+<section class="glow py-14 text-center text-white"><div class="mx-auto max-w-3xl px-4"><h2 class="font-display text-3xl font-extrabold">Ready to stop paying high bills?</h2><div class="mt-6 flex flex-col justify-center gap-3 sm:flex-row"><button onclick="openQuote()" class="btn">Get Instant Quotation</button><button onclick="openSurvey()" class="rounded-full border-2 border-white/50 px-6 py-3 text-sm font-bold hover:bg-white hover:text-ink">Book Free Site Survey</button></div></div></section>
+
+<footer class="bg-ink py-10 text-sm text-slate-300"><div class="mx-auto grid max-w-6xl gap-6 px-4 sm:grid-cols-3"><div><p class="font-display text-xl font-extrabold text-white">Somya Solar</p><p class="mt-2">Rooftop solar for Uttar Pradesh.</p></div><div><p class="font-bold text-white">Office</p><p>[Shop / Plot No., Street], Lucknow, Uttar Pradesh</p></div><div><p class="font-bold text-white">Contact</p><p>+91 90000 00000<br>info@somyasolar.in</p></div></div></footer>
+
+<a href="https://wa.me/919000000000?text=Hello%20Somya%20Solar%2C%20I%20need%20support." target="_blank" rel="noopener" aria-label="WhatsApp support" class="fixed bottom-4 right-4 z-40 grid h-14 w-14 place-items-center rounded-full bg-[#25D366] text-white shadow-xl transition hover:scale-110"><i data-lucide="message-circle" class="h-7 w-7"></i></a>
 </div>
 
-<!-- ==================== MODAL 1: GATED INSTANT QUOTATION ==================== -->
-<div id="quoteModal" class="hidden-section fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4 overflow-y-auto">
-  <div class="bg-white rounded-2xl max-w-2xl w-full p-6 md:p-8 shadow-2xl relative my-8">
-    <button onclick="closeModals()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 text-xl"><i class="fa-solid fa-xmark"></i></button>
-    
-    <!-- Step A: Lead Form -->
-    <div id="quoteFormStep">
-      <h3 class="text-2xl font-extrabold text-blue-950 mb-1">Get Instant Solar Quotation</h3>
-      <p class="text-sm text-slate-500 mb-5">Apni details bharein aur turant har component ka exact rate aur subsidy dekhein.</p>
-      <form onsubmit="handleQuoteSubmit(event)" class="space-y-4">
-        <div class="grid md:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Full Name *</label>
-            <input type="text" id="q_name" required placeholder="e.g. Rajesh Verma" class="w-full border rounded-lg px-3 py-2.5 text-sm" />
-          </div>
-          <div>
+<!-- ================= PORTALS ================= -->
+<div id="app" class="hidden"></div>
+
+<script>
+// ====== PASTE YOUR SUPABASE DETAILS HERE (Project Settings > API) ======
+const SUPABASE_URL = 'https://YOUR-PROJECT.supabase.co';
+const SUPABASE_ANON_KEY = 'YOUR-ANON-PUBLIC-KEY';
+// =======================================================================
+
+const sb = /^https:\/\/.+\.supabase\.co/.test(SUPABASE_URL) && !SUPABASE_URL.includes('YOUR-PROJECT') ? supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+const $ = s => document.querySelector(s);
+const inr = n => '₹' + Math.round(+n || 0).toLocaleString('en-IN');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dt = d => new Date(d).toLocaleDateString('en-IN');
+const dtt = d => new Date(d).toLocaleString('en-IN', {dateStyle:'medium', timeStyle:'short'});
+const FILE = ['Documents Collected','National Portal Applied','DISCOM Feasibility Approved','Net Meter Installed','Subsidy Disbursed'];
+const SITE = ['Not Started','Material Dispatched','Structure Mounted','Panels & Inverter Installed','Ready for Inspection'];
+const LEAD = ['New','Contacted','Survey Done','Converted'];
+const DEF = {panel_rate_per_kw:28000, inverter_rate_per_kw:9000, structure_install_per_kw:14000, subsidy_1kw:30000, subsidy_2kw:60000, subsidy_3kw_plus:78000};
+const S = {me:null, tab:null, q:'', f:'', leads:[]};
+
+function toast(m, bad) { const t = $('#toast'); t.textContent = m; t.className = 'fixed right-4 top-4 z-[100] max-w-sm rounded-xl px-4 py-3 text-sm font-semibold text-white shadow-xl ' + (bad ? 'bg-red-600' : 'bg-mint'); clearTimeout(t._t); t._t = setTimeout(() => t.className = 'hidden', 3800); }
+const icons = () => window.lucide && lucide.createIcons();
+const ic = (n, c = 'h-4 w-4') => `<i data-lucide="${n}" class="${c}"></i>`;
+const run = async p => { const {data, error} = await p; if (error) throw error; return data || []; };
+const fail = e => toast(e.message || 'Something went wrong', 1);
+const kwFromBill = b => Math.min(20, Math.max(1, Math.ceil(b / 7 / 120)));
+async function loadPricing() { if (!sb) return DEF; try { const {data} = await sb.from('pricing_config').select('*').eq('id', 1).single(); return data || DEF; } catch { return DEF; } }
+function calc(p, kw) {
+  const rows = [['Solar panels', p.panel_rate_per_kw], ['Solar inverter', p.inverter_rate_per_kw], ['Structure and installation', p.structure_install_per_kw]].map(([n, r]) => [n, +r, kw * r]);
+  const total = rows.reduce((s, x) => s + x[2], 0);
+  const sub = +(kw >= 3 ? p.subsidy_3kw_plus : kw >= 2 ? p.subsidy_2kw : p.subsidy_1kw);
+  return {rows, total, sub, net: total - sub};
+}
+
+// ---------- public page ----------
+async function drawPublic() {
+  const p = await loadPricing();
+  $('#heroSub').textContent = inr(p.subsidy_3kw_plus);
+  $('#subs').innerHTML = [['1 kW', p.subsidy_1kw, 'Small homes'], ['2 kW', p.subsidy_2kw, 'Medium homes'], ['3 kW and above', p.subsidy_3kw_plus, 'Maximum subsidy']].map(([k, v, d]) =>
+    `<div class="rounded-2xl border-2 ${k.startsWith('3') ? 'border-sun bg-sun/10' : 'border-slate-200 bg-white'} p-6"><p class="font-bold text-ink">${k}</p><p class="mt-2 font-display text-4xl font-extrabold text-sun">${inr(v)}</p><p class="mt-1 text-sm">${d}</p></div>`).join('');
+  $('#cards').innerHTML = [1, 2, 3, 5].map(kw => {
+    const c = calc(p, kw), save = kw * 840;
+    return `<button onclick="openQuote(${kw})" class="group rounded-3xl border border-slate-200 bg-snow p-6 text-left transition hover:-translate-y-1 hover:border-sun hover:shadow-xl">
+      <span class="rounded-full bg-sun/15 px-3 py-1 text-xs font-bold text-amber-700">${inr(c.sub)} subsidy</span>
+      <p class="mt-4 font-display text-4xl font-extrabold text-ink">${kw} kW</p>
+      <p class="mt-3 text-sm">Net cost about <b class="text-ink">${inr(c.net)}</b></p>
+      <p class="text-sm">Saves about <b class="text-mint">${inr(save)}</b> a month</p>
+      <p class="text-sm">Payback about <b class="text-ink">${(c.net / (save * 12)).toFixed(1)} years</b></p>
+      <p class="mt-4 inline-flex items-center gap-1 rounded-full bg-mint/15 px-3 py-1 text-xs font-bold text-emerald-700">${ic('shield-check')} 25-year warranty</p>
+      <p class="mt-4 text-sm font-bold text-sun group-hover:underline">Get quotation</p></button>`;
+  }).join('');
+  $('#gallery').innerHTML = ['3 kW home, Gomti Nagar', '25 kW factory, Amausi', '5 kW villa, Indira Nagar', '10 kW school, Aliganj', '2 kW home, Kanpur Road', '50 kW cold storage, Barabanki'].map((t, i) =>
+    `<div class="group relative aspect-[4/3] overflow-hidden rounded-2xl"><div class="absolute inset-0 transition duration-500 group-hover:scale-110 ${i % 2 ? 'bg-gradient-to-br from-sun to-navy' : 'bg-gradient-to-br from-navy to-ink'}"></div><p class="absolute inset-x-0 bottom-0 bg-sun p-3 text-sm font-bold text-ink transition-transform md:translate-y-full md:group-hover:translate-y-0">${t}</p></div>`).join('');
+  icons();
+}
+
+// ---------- modals ----------
+function modal(html, wide) {
+  $('#modalRoot').innerHTML = `<div class="fixed inset-0 z-50 flex items-end justify-center bg-ink/70 backdrop-blur-sm sm:items-center sm:p-4" onclick="if(event.target===this)closeModal()" role="dialog" aria-modal="true"><div class="max-h-[92vh] w-full ${wide ? 'max-w-2xl' : 'max-w-md'} overflow-y-auto rounded-t-3xl bg-white p-6 shadow-2xl sm:rounded-3xl">${html}</div></div>`;
+  icons();
+}
+const closeModal = () => $('#modalRoot').innerHTML = '';
+const head = (step, t) => `<div class="mb-4 flex items-start justify-between noprint"><div>${step ? `<p class="text-xs font-bold text-mint">${step}</p>` : ''}<h2 class="font-display text-2xl font-extrabold text-ink">${t}</h2></div><button onclick="closeModal()" aria-label="Close" class="rounded-full p-1 hover:bg-slate-100">${ic('x', 'h-5 w-5')}</button></div>`;
+const field = (l, n, t = 'text', x = '') => `<div><label class="lbl" for="f_${n}">${l}</label><input id="f_${n}" name="${n}" type="${t}" required class="inp" ${x}></div>`;
+
+function openQuote(kw) {
+  modal(head('Step 1 of 2', 'Get your instant quotation') + `<form onsubmit="return submitQuote(event)" class="space-y-3">
+    ${field('Full name', 'n', 'text', 'autocomplete="name"')}${field('Mobile number', 'p', 'tel', 'maxlength="10" inputmode="numeric" autocomplete="tel-national"')}${field('Full address and city', 'a', 'text', 'autocomplete="street-address"')}
+    <div class="grid grid-cols-2 gap-3">${field('Monthly bill (₹)', 'bill', 'number', 'min="1" oninput="const k=this.form.kw;if(!k.value||k.dataset.auto){k.value=kwFromBill(this.value||0);k.dataset.auto=1}"')}${field('System size (kW)', 'kw', 'number', `min="1" max="100" step="0.5" value="${kw || ''}" oninput="delete this.dataset.auto"`)}</div>
+    <p id="fe" class="text-sm font-semibold text-red-600" role="alert"></p><button class="btn w-full">Show my quotation</button></form>`);
+}
+async function submitQuote(e) {
+  e.preventDefault();
+  const f = Object.fromEntries(new FormData(e.target)), err = m => { $('#fe').textContent = m; return false; };
+  if (!/^[6-9]\d{9}$/.test(f.p)) return err('Enter a valid 10-digit mobile number.');
+  const kw = +f.kw, bill = +f.bill;
+  if (!(kw > 0) || !(bill > 0)) return err('Enter both your system size and monthly bill.');
+  if (!sb) return err('Site is not connected to Supabase yet. Add the keys at the top of the script.');
+  const {error} = await sb.from('leads').insert({name: f.n.trim(), phone: f.p, address: f.a.trim(), monthly_bill: bill, system_kw: kw, source: 'quotation', status: 'New'});
+  if (error) return err('We could not save your details. Please try again.');
+  showInvoice(f, kw, await loadPricing());
+  return false;
+}
+function showInvoice(f, kw, p) {
+  const c = calc(p, kw), no = 'SS-' + Date.now().toString().slice(-7);
+  modal(head('Step 2 of 2', 'Your quotation') + `<div id="invoice" class="text-sm text-slate-700">
+    <div class="flex justify-between border-b-2 border-ink pb-4"><div><p class="font-display text-2xl font-extrabold text-ink">Somya Solar</p><p>Lucknow, Uttar Pradesh</p></div><div class="text-right"><p class="font-display font-extrabold text-ink">QUOTATION</p><p>No. ${no}</p><p>${dt(new Date())}</p></div></div>
+    <p class="mt-4"><b class="text-ink">Prepared for:</b> ${esc(f.n)}<br>${esc(f.p)}<br>${esc(f.a)}</p>
+    <p class="mt-3">Proposed system: <b class="text-ink">${kw} kW grid-connected rooftop solar</b></p>
+    <table class="mt-4 w-full"><thead><tr class="border-b text-left text-xs text-slate-500"><th class="py-2">Item</th><th>Rate per kW</th><th>Qty</th><th class="text-right">Amount</th></tr></thead><tbody>
+    ${c.rows.map(([n, r, a]) => `<tr class="border-b"><td class="py-2 pr-2">${n}</td><td>${inr(r)}</td><td>${kw} kW</td><td class="text-right">${inr(a)}</td></tr>`).join('')}
+    <tr class="font-bold text-ink"><td class="py-2" colspan="3">Total system cost</td><td class="text-right">${inr(c.total)}</td></tr>
+    <tr class="text-emerald-700"><td class="py-2" colspan="3">Less: PM Surya Ghar government subsidy</td><td class="text-right">− ${inr(c.sub)}</td></tr>
+    <tr class="bg-ink font-bold text-white"><td class="p-3" colspan="3">Final net payable</td><td class="p-3 text-right text-base text-sun">${inr(c.net)}</td></tr></tbody></table>
+    <p class="mt-4 text-xs text-slate-500">Indicative price, confirmed after the free site survey. Valid for 15 days. Includes 25-year panel warranty. Subsidy is credited by the government to your bank account after commissioning.</p></div>
+    <div class="noprint mt-5 flex flex-wrap gap-3"><button onclick="window.print()" class="btn2">${ic('printer')} Print / Save as PDF</button><button onclick="closeModal()" class="rounded-full border border-slate-300 px-5 py-2.5 text-sm font-bold">Close</button></div>
+    <p class="noprint mt-3 text-xs">Our team will call you on ${esc(f.p)} to arrange your free site survey.</p>`, true);
+}
+function openSurvey() {
+  modal(head('', 'Book a free site survey') + `<form onsubmit="return submitSurvey(event)" class="space-y-3">${field('Full name', 'n', 'text', 'autocomplete="name"')}${field('Mobile number', 'p', 'tel', 'maxlength="10" inputmode="numeric"')}${field('Address and city', 'a')}${field('Monthly electricity bill (₹)', 'bill', 'number', 'min="1"')}<p id="fe" class="text-sm font-semibold text-red-600" role="alert"></p><button class="btn w-full">Request free survey</button></form>`);
+}
+async function submitSurvey(e) {
+  e.preventDefault();
+  const f = Object.fromEntries(new FormData(e.target)), err = m => { $('#fe').textContent = m; return false; };
+  if (!/^[6-9]\d{9}$/.test(f.p)) return err('Enter a valid 10-digit mobile number.');
+  if (!sb) return err('Site is not connected to Supabase yet. Add the keys at the top of the script.');
+  const {error} = await sb.from('leads').insert({name: f.n.trim(), phone: f.p, address: f.a.trim(), monthly_bill: +f.bill, system_kw: kwFromBill(+f.bill), source: 'survey', status: 'New'});
+  if (error) return err('We could not save your request. Please try again.');
+  modal(head('', 'Request received') + `<p>Thank you, ${esc(f.n)}. Our team will call you on ${esc(f.p)} to schedule your free site survey.</p><button onclick="closeModal()" class="btn mt-5">Done</button>`);
+  return false;
+}
+
+// ---------- auth ----------
+function openAuth(mode) {
+  const up = mode === 'up';
+  modal(head('', 'Somya Solar portal') + `<div class="mb-4 grid grid-cols-2 rounded-full bg-slate-100 p-1 text-sm font-bold"><button onclick="openAuth('in')" class="rounded-full py-2 ${up ? '' : 'bg-white shadow'}">Log in</button><button onclick="openAuth('up')" class="rounded-full py-2 ${up ? 'bg-white shadow' : ''}">Sign up</button></div>
+    <form onsubmit="return doAuth(event,'${mode}')" class="space-y-3">${up ? field('Full name', 'n') + field('Mobile number', 'p', 'tel', 'maxlength="10"') : ''}${field('Email', 'email', 'email', 'autocomplete="email"')}${field('Password', 'password', 'password', `minlength="8" autocomplete="${up ? 'new-password' : 'current-password'}"`)}<button class="btn w-full">${up ? 'Create customer account' : 'Log in'}</button>${up ? '<p class="text-xs">Sign-up creates a customer account. Staff accounts are set up by the Somya Solar admin.</p>' : ''}</form>`);
+}
+async function doAuth(e, mode) {
+  e.preventDefault();
+  if (!sb) { toast('Add your Supabase keys at the top of the script.', 1); return false; }
+  const f = Object.fromEntries(new FormData(e.target));
+  if (mode === 'up') {
+    const {data, error} = await sb.auth.signUp({email: f.email, password: f.password, options: {data: {full_name: f.n, phone: f.p}}});
+    if (error) { toast(error.message, 1); return false; }
+    if (!data.session) { closeModal(); toast('Account created. Confirm your email, then log in.'); return false; }
+  } else {
+    const {error} = await sb.auth.signInWithPassword({email: f.email, password: f.password});
+    if (error) { toast('Wrong email or password.', 1); return false; }
+  }
+  closeModal(); await boot(); return false;
+}
+async function boot() {
+  if (!sb) return;
+  const {data: {session}} = await sb.auth.getSession();
+  if (!session) return showPublic();
+  const {data: me} = await sb.from('profiles').select('*').eq('id', session.user.id).single();
+  if (!me) return showPublic();
+  S.me = me; S.tab = null; $('#pub').classList.add('hidden'); $('#app').classList.remove('hidden'); renderDash();
+}
+function showPublic() { $('#app').classList.add('hidden'); $('#pub').classList.remove('hidden'); window.scrollTo(0, 0); }
+async function logout() { await sb.auth.signOut(); S.me = null; showPublic(); }
+
+// ---------- dashboard shell ----------
+const NAV = {
+  admin: [['overview', 'Overview', 'layout-dashboard'], ['rates', 'Rate card', 'indian-rupee'], ['inventory', 'Inventory', 'package'], ['logs', 'Logs and projects', 'clipboard-list'], ['users', 'Users', 'users']],
+  reception: [['leads', 'Leads', 'phone-call'], ['projects', 'Projects and files', 'folder-kanban'], ['stock', 'Inventory', 'package']],
+  agent: [['withdraw', 'Material Uthayein', 'hard-hat'], ['sites', 'My sites', 'map-pin']],
+  customer: [['track', 'My project', 'sun']],
+};
+const go = t => { S.tab = t; renderDash(); };
+async function renderDash() {
+  const nav = NAV[S.me.role]; S.tab = S.tab || nav[0][0];
+  $('#app').innerHTML = `<div class="min-h-screen bg-snow md:flex">
+    <aside class="flex flex-col bg-ink text-white md:sticky md:top-0 md:h-screen md:w-64 md:shrink-0">
+      <div class="flex items-center justify-between p-4"><span class="flex items-center gap-2 font-display text-lg font-extrabold">${ic('sun', 'h-6 w-6 text-sun')}Somya Solar</span><button onclick="logout()" class="md:hidden" aria-label="Log out">${ic('log-out', 'h-5 w-5')}</button></div>
+      <nav class="flex gap-1 overflow-x-auto px-2 pb-3 md:flex-1 md:flex-col md:p-3">${nav.map(([k, l, i]) => `<button onclick="go('${k}')" class="flex shrink-0 items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition ${S.tab === k ? 'bg-sun text-ink' : 'text-slate-300 hover:bg-white/10'}">${ic(i, 'h-4 w-4')}${l}</button>`).join('')}</nav>
+      <div class="hidden border-t border-white/10 p-4 text-sm md:block"><p class="font-bold">${esc(S.me.full_name || 'User')}</p><p class="mb-3 capitalize text-slate-400">${S.me.role}</p><button onclick="logout()" class="flex items-center gap-2 text-slate-300 hover:text-sun">${ic('log-out')}Log out</button></div>
+    </aside><main id="main" class="min-w-0 flex-1 p-4 md:p-8"><p class="text-slate-400">Loading…</p></main></div>`;
+  icons();
+  try { $('#main').innerHTML = await VIEWS[S.tab](); } catch (e) { $('#main').innerHTML = `<p class="font-semibold text-red-600">${esc(e.message)}</p>`; }
+  icons();
+}
+
+// ---------- shared UI bits ----------
+const H = (t, s = '') => `<h1 class="font-display text-2xl font-extrabold text-ink md:text-3xl">${t}</h1><p class="mb-6 mt-1 text-sm text-slate-500">${s}</p>`;
+const kpi = (l, v, c = 'text-ink') => `<div class="card"><p class="text-sm text-slate-500">${l}</p><p class="mt-1 font-display text-3xl font-extrabold ${c}">${v}</p></div>`;
+const tr = cells => `<tr class="border-t border-slate-100">${cells.map(c => `<td class="td">${c}</td>`).join('')}</tr>`;
+const tbl = (heads, rows) => `<div class="card overflow-x-auto p-0"><table class="w-full text-sm"><thead class="bg-slate-50"><tr>${heads.map(h => `<th class="th">${h}</th>`).join('')}</tr></thead><tbody>${rows.join('') || `<tr><td class="td text-slate-400" colspan="${heads.length}">Nothing here yet.</td></tr>`}</tbody></table></div>`;
+const opt = (o, v) => { const [a, b] = Array.isArray(o) ? o : [o, o]; return `<option value="${esc(a)}" ${a == v ? 'selected' : ''}>${esc(b)}</option>`; };
+const tel = p => `<a class="font-semibold text-sun hover:underline" href="tel:${esc(p)}">${esc(p)}</a>`;
+const lowBadge = '<span class="rounded-full bg-red-100 px-2 py-0.5 text-xs font-bold text-red-600">Low stock</span>';
+const isLow = i => +i.quantity <= +i.low_stock_threshold;
+const stepper = (t, steps, cur) => {
+  const i = steps.indexOf(cur);
+  return `<div class="card"><h3 class="mb-5 font-display font-bold text-ink">${t}</h3><ol class="flex flex-col gap-5 md:flex-row md:gap-0">${steps.map((s, k) => {
+    const d = k < i || (k === i && i === steps.length - 1), n = k === i && !d;
+    return `<li class="relative flex items-center gap-3 md:flex-1 md:flex-col md:text-center"><span class="z-10 grid h-10 w-10 shrink-0 place-items-center rounded-full border-2 font-bold ${d ? 'border-mint bg-mint text-white' : n ? 'animate-pulse border-sun bg-sun text-ink' : 'border-slate-300 bg-white text-slate-400'}">${d ? '✓' : k + 1}</span><span class="text-sm ${k <= i ? 'font-bold text-ink' : 'text-slate-400'}">${s}</span>${k < steps.length - 1 ? `<span class="absolute left-1/2 top-5 hidden h-0.5 w-full md:block ${k < i ? 'bg-mint' : 'bg-slate-200'}"></span>` : ''}</li>`;
+  }).join('')}</ol></div>`;
+};
+
+// ---------- views ----------
+const VIEWS = {
+  // ===== ADMIN =====
+  async overview() {
+    const [pr, inv] = await Promise.all([run(sb.from('projects').select('payment_received,file_stage')), run(sb.from('inventory').select('*').order('item'))]);
+    const {count} = await sb.from('leads').select('*', {count: 'exact', head: true});
+    const rev = pr.reduce((s, p) => s + +p.payment_received, 0), low = inv.filter(isLow), val = inv.reduce((s, i) => s + i.quantity * i.unit_cost, 0);
+    return H('Overview', 'How the business is doing right now.') + `<div class="grid grid-cols-2 gap-4 lg:grid-cols-5">${kpi('Total revenue', inr(rev), 'text-mint')}${kpi('Active projects', pr.filter(p => p.file_stage !== 'Subsidy Disbursed').length)}${kpi('Total leads', count ?? 0)}${kpi('Low stock alerts', low.length, low.length ? 'text-red-600' : 'text-ink')}${kpi('Stock valuation', inr(val))}</div>
+      <div class="card mt-6"><h2 class="font-display font-bold text-ink">Low stock</h2>${low.length ? `<ul class="mt-2 divide-y text-sm">${low.map(i => `<li class="flex justify-between py-2"><span>${esc(i.item)}</span><span class="font-bold text-red-600">${+i.quantity} ${esc(i.unit)} left (minimum ${+i.low_stock_threshold})</span></li>`).join('')}</ul>` : '<p class="mt-2 text-sm">Everything is above its minimum level.</p>'}</div>`;
+  },
+  async rates() {
+    const p = await loadPricing();
+    const F = [['panel_rate_per_kw', 'Panel rate per kW (₹)'], ['inverter_rate_per_kw', 'Inverter rate per kW (₹)'], ['structure_install_per_kw', 'Structure and installation per kW (₹)'], ['subsidy_1kw', 'Subsidy for 1 kW (₹)'], ['subsidy_2kw', 'Subsidy for 2 kW (₹)'], ['subsidy_3kw_plus', 'Subsidy for 3 kW and above (₹)']];
+    return H('Live website rate card', 'Saving here changes the public Instant Quotation immediately.') + `<form onsubmit="return saveRates(event)" class="card grid gap-4 md:grid-cols-2">${F.map(([k, l]) => `<div><label class="lbl" for="r_${k}">${l}</label><input id="r_${k}" name="${k}" type="number" min="0" step="any" required value="${p[k]}" class="inp"></div>`).join('')}<div class="md:col-span-2"><button class="btn">Save rates</button></div></form>`;
+  },
+  async inventory() {
+    const inv = await run(sb.from('inventory').select('*').order('item'));
+    const val = inv.reduce((s, i) => s + i.quantity * i.unit_cost, 0);
+    return H('Inventory manager', `Total stock valuation: <b class="text-ink">${inr(val)}</b>`) +
+      `<form onsubmit="return addStock(event)" class="card mb-6 grid items-end gap-3 md:grid-cols-6"><div class="md:col-span-2"><label class="lbl">New item</label><input name="item" required class="inp"></div><div><label class="lbl">Unit</label><input name="unit" value="nos" required class="inp"></div><div><label class="lbl">Quantity</label><input name="quantity" type="number" min="0" step="any" required class="inp"></div><div><label class="lbl">Unit cost (₹)</label><input name="unit_cost" type="number" min="0" step="any" required class="inp"></div><div><label class="lbl">Low-stock level</label><input name="low_stock_threshold" type="number" min="0" step="any" required class="inp"></div><div class="md:col-span-6"><button class="btn2">${ic('plus')} Add item</button></div></form>` +
+      tbl(['Item', 'Quantity', 'Unit cost (₹)', 'Low-stock level', 'Value', ''], inv.map(i => tr([`${esc(i.item)} <span class="text-xs text-slate-400">(${esc(i.unit)})</span> ${isLow(i) ? lowBadge : ''}`, `<input type="number" step="any" min="0" value="${i.quantity}" class="inp w-24">`, `<input type="number" step="any" min="0" value="${i.unit_cost}" class="inp w-28">`, `<input type="number" step="any" min="0" value="${i.low_stock_threshold}" class="inp w-24">`, inr(i.quantity * i.unit_cost), `<button onclick="saveStock('${i.id}',this)" class="btn2 px-4 py-2">Save</button>`])));
+  },
+  async logs() {
+    const [logs, inv, pr, pf] = await Promise.all([run(sb.from('material_logs').select('*').order('created_at', {ascending: false}).limit(200)), run(sb.from('inventory').select('id,item,unit')), run(sb.from('projects').select('*').order('created_at', {ascending: false})), run(sb.from('profiles').select('id,full_name'))]);
+    const I = Object.fromEntries(inv.map(i => [i.id, i])), P = Object.fromEntries(pr.map(p => [p.id, p])), U = Object.fromEntries(pf.map(u => [u.id, u.full_name]));
+    return H('Master logs', 'Every material withdrawal and every project.') + `<h2 class="mb-2 font-display font-bold text-ink">Material withdrawals</h2>` +
+      tbl(['When', 'Agent', 'Project', 'Item', 'Qty', 'Cost'], logs.map(l => tr([dtt(l.created_at), esc(U[l.agent_id] || ''), esc(P[l.project_id]?.customer_name || ''), esc(I[l.inventory_id]?.item || ''), `${+l.quantity} ${esc(I[l.inventory_id]?.unit || '')}`, inr(l.cost)]))) +
+      `<h2 class="mb-2 mt-8 font-display font-bold text-ink">All projects</h2>` + tbl(['Customer', 'kW', 'Agent', 'File stage', 'Site stage', 'Value', 'Received'], pr.map(p => tr([esc(p.customer_name), +p.system_kw, esc(U[p.assigned_agent] || '-'), esc(p.file_stage), esc(p.site_stage), inr(p.total_cost), inr(p.payment_received)])));
+  },
+  async users() {
+    const u = await run(sb.from('profiles').select('*').order('created_at', {ascending: false}));
+    return H('Users and roles', 'New sign-ups arrive as customers. Change a role here to make someone staff.') + tbl(['Name', 'Phone', 'Role'], u.map(x => tr([esc(x.full_name || '(no name)'), esc(x.phone || ''), `<select onchange="setRole('${x.id}',this.value)" class="inp w-40">${['admin', 'reception', 'agent', 'customer'].map(r => opt(r, x.role)).join('')}</select>`])));
+  },
+
+  // ===== RECEPTION =====
+  async leads() {
+    S.leads = await run(sb.from('leads').select('*').order('created_at', {ascending: false}));
+    return H('Leads CRM', 'Quotation and site survey requests from the website.') + `<div class="mb-4 grid gap-3 sm:grid-cols-[1fr_200px]"><input class="inp" placeholder="Search name, phone or address" oninput="S.q=this.value;drawLeads()" value="${esc(S.q)}" aria-label="Search leads"><select class="inp" onchange="S.f=this.value;drawLeads()" aria-label="Filter by status"><option value="">All statuses</option>${LEAD.map(s => opt(s, S.f)).join('')}</select></div><div id="leadsT">${leadsTable()}</div>`;
+  },
+  async projects() {
+    const [pr, ag, cu, logs] = await Promise.all([run(sb.from('projects').select('*').order('created_at', {ascending: false})), run(sb.from('profiles').select('id,full_name').eq('role', 'agent')), run(sb.from('profiles').select('id,full_name,phone').eq('role', 'customer')), run(sb.from('material_logs').select('project_id,cost'))]);
+    const used = {}; logs.forEach(l => used[l.project_id] = (used[l.project_id] || 0) + +l.cost);
+    return H('Projects and file movement', 'Convert leads from the Leads tab, then track each file here.') + `<div class="space-y-3">${pr.length ? pr.map(p => `<form onsubmit="return saveProject(event,'${p.id}')" class="card grid items-end gap-3 md:grid-cols-4">
+      <div class="text-sm md:col-span-4"><p class="font-bold text-ink">${esc(p.customer_name)} · ${+p.system_kw} kW</p><p>${esc(p.address)} · ${tel(p.phone)}</p><p class="text-xs text-slate-500">Site stage: ${esc(p.site_stage)} · Material used: ${inr(used[p.id] || 0)} · Balance: ${inr(p.total_cost - p.payment_received)}</p></div>
+      <div><label class="lbl">Project value (₹)</label><input name="total_cost" type="number" min="0" value="${p.total_cost}" class="inp"></div>
+      <div><label class="lbl">Payment received (₹)</label><input name="payment_received" type="number" min="0" value="${p.payment_received}" class="inp"></div>
+      <div><label class="lbl">File stage</label><select name="file_stage" class="inp">${FILE.map(s => opt(s, p.file_stage)).join('')}</select></div>
+      <div><label class="lbl">Field agent</label><select name="assigned_agent" class="inp"><option value="">Unassigned</option>${ag.map(a => opt([a.id, a.full_name], p.assigned_agent)).join('')}</select></div>
+      <div class="md:col-span-3"><label class="lbl">Customer login account</label><select name="customer_id" class="inp"><option value="">Not linked</option>${cu.map(c => opt([c.id, `${c.full_name} ${c.phone || ''}`], p.customer_id)).join('')}</select></div>
+      <button class="btn2">Save</button></form>`).join('') : '<p class="text-sm text-slate-500">No projects yet. Convert a lead to create one.</p>'}</div>`;
+  },
+  async stock() {
+    const inv = await run(sb.from('inventory').select('*').order('item'));
+    return H('Live inventory', 'What is in the warehouse right now.') + tbl(['Item', 'Available', 'Minimum level', 'Status'], inv.map(i => tr([esc(i.item), `${+i.quantity} ${esc(i.unit)}`, +i.low_stock_threshold, isLow(i) ? lowBadge : '<span class="rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-bold text-emerald-700">In stock</span>'])));
+  },
+
+  // ===== AGENT =====
+  async withdraw() {
+    const [pr, inv, logs] = await Promise.all([run(sb.from('projects').select('id,customer_name').eq('assigned_agent', S.me.id)), run(sb.from('inventory').select('id,item,unit,quantity').order('item')), run(sb.from('material_logs').select('*').eq('agent_id', S.me.id).order('created_at', {ascending: false}).limit(15))]);
+    const I = Object.fromEntries(inv.map(i => [i.id, i])), P = Object.fromEntries(pr.map(p => [p.id, p]));
+    return H('Material Uthayein', 'Take material for a project. Stock is deducted automatically.') + `<form onsubmit="return doWithdraw(event)" class="card mb-6 grid items-end gap-3 md:grid-cols-4"><div><label class="lbl">Project</label><select name="p" required class="inp"><option value="">Choose project</option>${pr.map(p => opt([p.id, p.customer_name])).join('')}</select></div><div><label class="lbl">Item</label><select name="i" required class="inp"><option value="">Choose item</option>${inv.map(i => opt([i.id, `${i.item} (${+i.quantity} ${i.unit} in stock)`])).join('')}</select></div><div><label class="lbl">Quantity taken</label><input name="q" type="number" min="0.01" step="any" required class="inp"></div><button class="btn">Submit</button></form>` +
+      `<h2 class="mb-2 font-display font-bold text-ink">Your recent withdrawals</h2>` + tbl(['When', 'Project', 'Item', 'Qty', 'Cost'], logs.map(l => tr([dtt(l.created_at), esc(P[l.project_id]?.customer_name || ''), esc(I[l.inventory_id]?.item || ''), +l.quantity, inr(l.cost)])));
+  },
+  async sites() {
+    const pr = await run(sb.from('projects').select('*').eq('assigned_agent', S.me.id).order('created_at', {ascending: false}));
+    return H('Assigned sites', 'Customer details and installation progress.') + `<div class="space-y-3">${pr.length ? pr.map(p => `<form onsubmit="return setSite(event,'${p.id}')" class="card grid items-end gap-3 md:grid-cols-[2fr_1fr_auto]"><div class="text-sm"><p class="font-bold text-ink">${esc(p.customer_name)} · ${+p.system_kw} kW</p><p>${esc(p.address)}</p>${tel(p.phone)}</div><div><label class="lbl">Installation stage</label><select name="stage" class="inp">${SITE.map(s => opt(s, p.site_stage)).join('')}</select></div><button class="btn2">Update</button></form>`).join('') : '<p class="text-sm text-slate-500">No sites assigned to you yet.</p>'}</div>`;
+  },
+
+  // ===== CUSTOMER =====
+  async track() {
+    const pr = await run(sb.from('projects').select('*').eq('customer_id', S.me.id).order('created_at', {ascending: false}));
+    if (!pr.length) return H(`Welcome${S.me.full_name ? ', ' + esc(S.me.full_name) : ''}`, '') + '<div class="card text-sm">Your project will appear here as soon as our team links it to your account.</div>';
+    const ids = [...new Set(pr.map(p => p.assigned_agent).filter(Boolean))];
+    const ag = ids.length ? await run(sb.from('profiles').select('id,full_name,phone').in('id', ids)) : [];
+    const A = Object.fromEntries(ag.map(a => [a.id, a]));
+    return H('Your project tracker', 'Live status from the Somya Solar team.') + pr.map(p => { const a = A[p.assigned_agent]; return `<section class="mb-10 space-y-4"><h2 class="font-display text-xl font-extrabold text-ink">${+p.system_kw} kW rooftop solar</h2>
+      <div class="grid gap-4 sm:grid-cols-3">${kpi('Total project cost', inr(p.total_cost))}${kpi('Payment received', inr(p.payment_received), 'text-mint')}${kpi('Balance due', inr(p.total_cost - p.payment_received), 'text-sun')}</div>
+      ${stepper('File and subsidy stage', FILE, p.file_stage)}${stepper('Installation progress', SITE.slice(1), p.site_stage)}
+      <div class="card text-sm"><p class="font-display font-bold text-ink">Your assigned engineer</p>${a ? `<p class="mt-1">${esc(a.full_name)}${a.phone ? ' · ' + tel(a.phone) : ''}</p>` : '<p class="mt-1">An engineer will be assigned soon.</p>'}</div></section>`; }).join('');
+  },
+};
+
+// ---------- actions ----------
+const body = e => Object.fromEntries(new FormData(e.target));
+async function saveRates(e) { e.preventDefault(); const f = body(e); Object.keys(f).forEach(k => f[k] = +f[k]); f.updated_at = new Date().toISOString(); const {error} = await sb.from('pricing_config').update(f).eq('id', 1); error ? fail(error) : toast('Rates saved. Public quotations now use them.'); return false; }
+async function addStock(e) { e.preventDefault(); const f = body(e); ['quantity', 'unit_cost', 'low_stock_threshold'].forEach(k => f[k] = +f[k]); const {error} = await sb.from('inventory').insert(f); if (error) return fail(error), false; toast('Item added'); renderDash(); return false; }
+async function saveStock(id, b) { const [qty, cost, thr] = [...b.closest('tr').querySelectorAll('input')].map(i => +i.value); const {error} = await sb.from('inventory').update({quantity: qty, unit_cost: cost, low_stock_threshold: thr}).eq('id', id); if (error) return fail(error); toast('Stock saved'); renderDash(); }
+async function setRole(id, role) { const {error} = await sb.from('profiles').update({role}).eq('id', id); error ? fail(error) : toast('Role updated'); }
+function drawLeads() { $('#leadsT').innerHTML = leadsTable(); }
+function leadsTable() {
+  const s = S.q.toLowerCase(), L = S.leads.filter(l => (!S.f || l.status === S.f) && (!s || [l.name, l.phone, l.address].join(' ').toLowerCase().includes(s)));
+  return tbl(['Date', 'Name', 'Phone', 'Address', 'Bill / kW', 'Source', 'Status', ''], L.map(l => tr([dt(l.created_at), `<b class="text-ink">${esc(l.name)}</b>`, tel(l.phone), esc(l.address), `${l.monthly_bill ? inr(l.monthly_bill) : '-'} / ${l.system_kw || '-'} kW`, l.source === 'quotation' ? 'Quotation' : 'Site survey', `<select onchange="setLead('${l.id}',this.value)" class="inp w-36">${LEAD.map(x => opt(x, l.status)).join('')}</select>`, l.status === 'Converted' ? '' : `<button onclick="convert('${l.id}')" class="btn2 px-4 py-2">Convert</button>`])));
+}
+async function setLead(id, status) { const {error} = await sb.from('leads').update({status}).eq('id', id); if (error) return fail(error); S.leads.find(l => l.id === id).status = status; toast('Status updated'); }
+async function convert(id) {
+  try {
+    const l = S.leads.find(x => x.id === id);
+    const [ag, cu, p] = await Promise.all([run(sb.from('profiles').select('id,full_name').eq('role', 'agent')), run(sb.from('profiles').select('id,full_name,phone').eq('role', 'customer')), loadPricing()]);
+    const kw = l.system_kw || kwFromBill(l.monthly_bill || 3000);
+    modal(head('', `Convert ${esc(l.name)} to a project`) + `<form onsubmit="return doConvert(event,'${id}')" class="space-y-3"><div class="grid grid-cols-2 gap-3"><div><label class="lbl">System size (kW)</label><input name="kw" type="number" step="0.5" min="0.5" required value="${kw}" class="inp"></div><div><label class="lbl">Project value (₹)</label><input name="total_cost" type="number" min="0" required value="${calc(p, kw).total}" class="inp"></div></div><div><label class="lbl">Field agent</label><select name="agent" class="inp"><option value="">Assign later</option>${ag.map(a => opt([a.id, a.full_name])).join('')}</select></div><div><label class="lbl">Customer login account</label><select name="customer" class="inp"><option value="">Link later</option>${cu.map(c => opt([c.id, `${c.full_name} ${c.phone || ''}`])).join('')}</select></div><button class="btn w-full">Create project</button></form>`);
+  } catch (e) { fail(e); }
+}
+async function doConvert(e, id) {
+  e.preventDefault(); const f = body(e), l = S.leads.find(x => x.id === id);
+  const {error} = await sb.from('projects').insert({lead_id: id, customer_id: f.customer || null, customer_name: l.name, phone: l.phone, address: l.address, system_kw: +f.kw, total_cost: +f.total_cost, assigned_agent: f.agent || null});
+  if (error) return fail(error), false;
+  await sb.from('leads').update({status: 'Converted'}).eq('id', id);
+  closeModal(); toast('Project created'); go('projects'); return false;
+}
+async function saveProject(e, id) { e.preventDefault(); const f = body(e); const {error} = await sb.from('projects').update({total_cost: +f.total_cost, payment_received: +f.payment_received, file_stage: f.file_stage, assigned_agent: f.assigned_agent || null, customer_id: f.customer_id || null}).eq('id', id); if (error) return fail(error), false; toast('Project saved'); renderDash(); return false; }
+async function doWithdraw(e) { e.preventDefault(); const f = body(e); const {error} = await sb.rpc('withdraw_material', {p_project: f.p, p_item: f.i, p_qty: +f.q}); if (error) return fail(error), false; toast('Material logged and stock updated'); renderDash(); return false; }
+async function setSite(e, id) { e.preventDefault(); const {error} = await sb.rpc('set_site_stage', {p_project: id, p_stage: body(e).stage}); if (error) return fail(error), false; toast('Site stage updated'); renderDash(); return false; }
+
+// ---------- start ----------
+drawPublic(); icons();
+if (!sb) setTimeout(() => toast('Add SUPABASE_URL and SUPABASE_ANON_KEY at the top of the script to go live.', 1), 600);
+boot();
+</script>
+</body>
+</html>
